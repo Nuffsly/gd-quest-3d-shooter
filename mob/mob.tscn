@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3jawtu1bg6n4"]
+
+[ext_resource type="Script" uid="uid://b46bm3vyf7k7c" path="res://mob/Mob.cs" id="1_6jlfs"]
+[ext_resource type="PackedScene" uid="uid://cqlewuth1u0et" path="res://mob/bat_model.tscn" id="1_7b8ug"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7n3wy"]
+radius = 0.3568435
+
+[node name="Mob" type="RigidBody3D" unique_id=1893159471]
+gravity_scale = 0.0
+script = ExtResource("1_6jlfs")
+
+[node name="bat_model" parent="." unique_id=614751051 instance=ExtResource("1_7b8ug")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=851899371]
+shape = SubResource("SphereShape3D_7n3wy")

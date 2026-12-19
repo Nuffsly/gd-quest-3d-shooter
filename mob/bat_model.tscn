@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cqlewuth1u0et"]
+
+[ext_resource type="PackedScene" uid="uid://dmlpp2a67v3bt" path="res://mob/bat/bat_model.glb" id="1_12yrx"]
+[ext_resource type="Script" uid="uid://cff2icjuru8tl" path="res://mob/BatModel.cs" id="2_dmdl0"]
+[ext_resource type="Material" uid="uid://8t0cdfynhswe" path="res://mob/bat/bat_material.tres" id="2_vofu1"]
+
+[sub_resource type="Animation" id="Animation_12yrx"]
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D/bat:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.25, 1.25, 1.25), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D/bat:surface_material_override/0:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.7459417, 0, 0.040946044, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vofu1"]
+_data = {
+&"hurt": SubResource("Animation_12yrx")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vofu1"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_vofu1"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dmdl0"]
+animation = &"custom/hurt"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7n3wy"]
+graph_offset = Vector2(-919, 60)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_vofu1")
+nodes/Idle/position = Vector2(-400, 100)
+nodes/hurt/node = SubResource("AnimationNodeAnimation_dmdl0")
+nodes/hurt/position = Vector2(-400, 280)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_vofu1")
+nodes/OneShot/position = Vector2(-80, 100)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"Idle", &"OneShot", 1, &"hurt"]
+
+[node name="bat_model" unique_id=614751051 instance=ExtResource("1_12yrx")]
+script = ExtResource("2_dmdl0")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(989631401) index="0" unique_id=1964704930]
+bones/0/position = Vector3(0, 0.009576567, 0)
+bones/1/rotation = Quaternion(0.1981347, -0.005906082, -0.5911597, 0.781817)
+bones/2/rotation = Quaternion(0.06872034, 0.030971726, 0.40784803, 0.90993315)
+bones/3/rotation = Quaternion(-0.04975464, 0.032656282, 0.3258666, 0.9435407)
+bones/4/rotation = Quaternion(0.1981347, 0.005906082, 0.5911597, 0.781817)
+bones/5/rotation = Quaternion(0.06872034, -0.030971726, -0.40784803, 0.90993315)
+bones/6/rotation = Quaternion(-0.04975464, -0.032656282, -0.3258666, 0.9435407)
+bones/7/position = Vector3(0.1309921, -0.22739176, -0.087851465)
+bones/7/rotation = Quaternion(0.26196837, 0.08345512, 0.26575127, 0.9240044)
+bones/8/rotation = Quaternion(3.357188e-08, 0.56277776, 0.82660836, 2.0285077e-08)
+bones/10/position = Vector3(-0.1309921, -0.22739176, -0.087851465)
+bones/10/rotation = Quaternion(0.26196837, -0.083455116, -0.26575127, 0.9240044)
+bones/11/rotation = Quaternion(2.4175353e-08, 0.5627778, 0.8266083, 3.9679758e-08)
+
+[node name="bat" parent="Armature/Skeleton3D" index="0" unique_id=421028760]
+surface_material_override/0 = ExtResource("2_vofu1")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1383035036]
+libraries/custom = SubResource("AnimationLibrary_vofu1")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=577271156]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_7n3wy")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://8t0cdfynhswe"]
+
+[ext_resource type="Texture2D" uid="uid://dofltkbh8ado0" path="res://mob/bat/bat_model_bat_palette.png" id="1_5napd"]
+
+[resource]
+resource_name = "bat_mat"
+cull_mode = 2
+albedo_texture = ExtResource("1_5napd")
+roughness = 0.42727274

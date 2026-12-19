@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://1pcc1bajyk2s"]
+
+[ext_resource type="Script" uid="uid://bot8npi5dltuu" path="res://player/Bullet3D.cs" id="1_hgguu"]
+[ext_resource type="PackedScene" uid="uid://d11w534q6mxf4" path="res://player/projectile/projectile_3d.tscn" id="1_kixxk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7n3wy"]
+radius = 0.1323029
+
+[node name="Bullet3D" type="Area3D" unique_id=1465464692]
+top_level = true
+script = ExtResource("1_hgguu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=881814348]
+shape = SubResource("SphereShape3D_7n3wy")
+
+[node name="Projectile3D" parent="." unique_id=1903298049 instance=ExtResource("1_kixxk")]
+transform = Transform3D(5.2453668e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, 5.2453668e-08, 0, 0, 0)

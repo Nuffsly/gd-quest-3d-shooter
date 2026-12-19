@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dctxjognn0ft4"]
+
+[ext_resource type="Texture2D" uid="uid://bfr16c30m7dlb" path="res://level/checkboard.png" id="1_0mj20"]
+[ext_resource type="Texture2D" uid="uid://ccdayu81i1gro" path="res://level/tile_normalmap.png" id="2_0mj20"]
+
+[resource]
+albedo_color = Color(0.9361322, 0.43471915, 0.43386462, 1)
+albedo_texture = ExtResource("1_0mj20")
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2_0mj20")
+uv1_triplanar = true
