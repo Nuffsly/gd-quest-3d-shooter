@@ -7,11 +7,14 @@ public partial class Player : CharacterBody3D
     private const float HorizontalMouseScale = 0.1f;
     private const float VerticalMouseScale = 0.1f;
     private const float MoveSpeed = 5.5f;
+    private const float DashBoost = 15f;
     private const float CoyoteTime = 0.5f;
     private const int Jumps = 1;
+    private const int Dashes = 1;
     
     private float _currentCoyoteTime = 0;
     private int _currentJumps = 0;
+    private int _currentDashes = 0;
     private Camera3D _camera;
     
     private PackedScene _bulletScene = ResourceLoader.Load<PackedScene>("res://player/bullet_3d.tscn");
@@ -47,6 +50,7 @@ public partial class Player : CharacterBody3D
         var inputDirection2D = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
         var inputDirection3D = new Vector3(inputDirection2D.X, 0, inputDirection2D.Y);
         var direction = Transform.Basis * inputDirection3D;
+        var moveSpeed = 0f;
         
         // Gravity
         var verticalVelocity = Velocity.Y - 20 * (float)delta;
@@ -62,6 +66,7 @@ public partial class Player : CharacterBody3D
             _currentCoyoteTime += (float)delta;
         }
         
+        // Jumping
         if (Input.IsActionJustPressed("jump") && _currentJumps < Jumps && _currentCoyoteTime < CoyoteTime)
         {
             _currentJumps++;
@@ -71,10 +76,25 @@ public partial class Player : CharacterBody3D
         {
             verticalVelocity /= 2;
         }
+
+        var horizontalVelocity = new Vector2(Velocity.X, Velocity.Z).Length();
+        // Dashing
+        moveSpeed = horizontalVelocity - 50 * (float)delta;
+        if (Input.IsActionJustPressed("dash"))
+        {
+            _currentDashes++;
+            moveSpeed = MoveSpeed + DashBoost;
+        }
+        else
+        {
+            moveSpeed = Mathf.Max(MoveSpeed, moveSpeed);
+        }
         
-        Velocity = new Vector3(direction.X * MoveSpeed, verticalVelocity, direction.Z * MoveSpeed);
+        // Set Velocity, no more movement input after this!
+        Velocity = new Vector3(direction.X * moveSpeed, verticalVelocity, direction.Z * moveSpeed);
         MoveAndSlide();
 
+        // Shooting
         if (Input.IsActionPressed("shoot") && _bulletTimer.IsStopped())
         {
             ShootBullet();
